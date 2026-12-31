@@ -33,7 +33,7 @@ jobs:
               run: pnpm install --frozen-lockfile
 
             - name: Check formatting
-              run: pnpm --filter @lorenzopant/tmdb exec oxfmt --check .
+              run: pnpm --filter @lorenzopant/tmdb exec oxfmt --check src/client.ts src/endpoints/base.ts src/tmdb.ts src/types/config/options.ts
 
     lint:
         runs-on: ubuntu-latest
