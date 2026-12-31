@@ -40,6 +40,8 @@ export class ApiClient {
 	constructor(
 		accessToken: string,
 		options: {
+			/** Custom API hostname. Defaults to https://api.themoviedb.org. */
+			apiBaseUrl?: string;
 			/** @internal API version to target. Used by TMDBv4 — not exposed in TMDBOptions. */
 			version?: 3 | 4;
 			logger?: boolean | TMDBLoggerFn;
@@ -55,7 +57,8 @@ export class ApiClient {
 		} = {},
 	) {
 		this.accessToken = accessToken;
-		this.baseUrl = `https://api.themoviedb.org/${options.version ?? 3}`;
+		const apiBaseUrl = (options.apiBaseUrl ?? "https://api.themoviedb.org").replace(/\/+$/, "");
+		this.baseUrl = `${apiBaseUrl}/${options.version ?? 3}`;
 		this.logger = TMDBLogger.from(options.logger);
 		this.deduplication = options.deduplication !== false;
 		if (options.rate_limit) {
