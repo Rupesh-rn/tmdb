@@ -123,15 +123,15 @@ export class TMDB {
 		this.accessToken = accessToken;
 		this.options = options;
 		this.client = new ApiClient(accessToken, {
-    apiBaseUrl: options.apiBaseUrl,
-    logger: options.logger,
-    deduplication: options.deduplication,
-    images: options.images,
-    rate_limit: options.rate_limit,
-    retry: options.retry,
-    cache: options.cache,
-    interceptors: options.interceptors,
-});
+			apiBaseUrl: options.apiBaseUrl,
+			logger: options.logger,
+			deduplication: options.deduplication,
+			images: options.images,
+			rate_limit: options.rate_limit,
+			retry: options.retry,
+			cache: options.cache,
+			interceptors: options.interceptors,
+		});
 		this.movies = new MoviesAPI(this.client, this.options);
 		this.movie_lists = new MovieListsAPI(this.client, this.options);
 		this.search = new SearchAPI(this.client, this.options);
