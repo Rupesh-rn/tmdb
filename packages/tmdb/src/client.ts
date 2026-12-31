@@ -58,7 +58,7 @@ export class ApiClient {
 	) {
 		this.accessToken = accessToken;
 		const apiBaseUrl = (options.apiBaseUrl ?? "https://api.themoviedb.org").replace(/\/+$/, "");
-        this.baseUrl = `${apiBaseUrl}/${options.version ?? 3}`;
+		this.baseUrl = `${apiBaseUrl}/${options.version ?? 3}`;
 		this.logger = TMDBLogger.from(options.logger);
 		this.deduplication = options.deduplication !== false;
 		if (options.rate_limit) {
