@@ -3,6 +3,7 @@
 	"private": true,
 	"scripts": {
 		"build": "turbo run build",
+		"prepare": "npm run build",
 		"check": "pnpm run lint && pnpm run typecheck && pnpm run test:unit",
 		"clean": "turbo run clean && rm -rf .turbo",
 		"dev": "turbo run dev",
