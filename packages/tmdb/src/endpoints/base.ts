@@ -11,11 +11,12 @@ export abstract class TMDBAPIBase {
 		if (typeof accessTokenOrClient === "string") {
 			if (!accessTokenOrClient) throw new Error(Errors.NO_ACCESS_TOKEN);
 			this.client = new ApiClient(accessTokenOrClient, {
-				logger: defaultOptions.logger,
-				deduplication: defaultOptions.deduplication,
-				rate_limit: defaultOptions.rate_limit,
-				interceptors: defaultOptions.interceptors,
-			});
+    apiBaseUrl: defaultOptions.apiBaseUrl,
+    logger: defaultOptions.logger,
+    deduplication: defaultOptions.deduplication,
+    rate_limit: defaultOptions.rate_limit,
+    interceptors: defaultOptions.interceptors,
+});
 		} else if (accessTokenOrClient instanceof ApiClient) {
 			this.client = accessTokenOrClient;
 		} else {
