@@ -41,7 +41,7 @@ export class ApiClient {
 		accessToken: string,
 		options: {
 			/** Custom API hostname. Defaults to https://api.themoviedb.org. */
-    apiBaseUrl?: string;
+			apiBaseUrl?: string;
 			/** @internal API version to target. Used by TMDBv4 — not exposed in TMDBOptions. */
 			version?: 3 | 4;
 			logger?: boolean | TMDBLoggerFn;
