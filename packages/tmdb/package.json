@@ -47,6 +47,7 @@
 	},
 	"scripts": {
 		"build": "tsdown",
+		"prepare": "npm run build",
 		"clean": "rm -rf dist coverage",
 		"dev": "tsdown --watch",
 		"format": "oxfmt .",
