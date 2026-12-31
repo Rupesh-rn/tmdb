@@ -91,7 +91,6 @@ export type ResponseSuccessInterceptor = (data: unknown) => unknown | Promise<un
 export type ResponseErrorInterceptor = (error: TMDBError) => void | Promise<void>;
 
 export type TMDBOptions = {
-
 	/**
 	 * Custom TMDB API base URL.
 	 * Defaults to https://api.themoviedb.org.
